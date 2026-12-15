@@ -3,7 +3,7 @@ import { useState } from "react";
 import { auth } from "../utils/firebase";
 
 export function Brand() {
-  return <span className="brand">NETFLIX<span>GPT</span></span>;
+  return <span className="brand">CINE<span>MATCH</span></span>;
 }
 
 export default function Head({ search, setSearch }) {

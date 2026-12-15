@@ -1,8 +1,8 @@
-# Netflix GPT
+# CineMatch
 
 Discover movies and TV shows by title or by mood. Ask for “a funny mystery for a rainy evening,” open a recommendation to read its synopsis, and watch an available trailer in the same view.
 
-**Live demo (placeholder)** · [Netflix GPT](https://netflix-gpt.example.com)
+**Live demo** · [CineMatch](https://cinematch-app-navy.vercel.app)
 
 ## How it works
 
