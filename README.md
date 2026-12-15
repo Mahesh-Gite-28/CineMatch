@@ -37,6 +37,6 @@ The server reads the TMDB and Gemini credentials. The Firebase web API key is pu
 
 ## Deploy on Vercel
 
-Connect the GitHub repository to your Vercel project. Select **Create React App**, use the repository root, run `npm run build`, and publish `build`. Vercel also serves the functions in `api/`. The rewrite in `vercel.json` supports refreshing `/browse`.
+Push the current code to GitHub. In the Vercel dashboard, select **Add New → Project**, choose the GitHub repository, and click **Import**. Select **Create React App**, use the repository root, run `npm run build`, and publish `build`. Vercel also serves the functions in `api/`. The rewrite in `vercel.json` supports refreshing `/browse`.
 
 Set the three variables listed above in the project's **Production** environment before deploying. Add the assigned production hostname to Firebase Authentication's **Authorized domains**, then test Google sign-in and a recommendation search. Replace the placeholder live demo link above with your production URL.

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../utils/firebase";
-import { BACKGROUND_IMG } from "../utils/constants";
 import { Brand } from "./Head";
 
 const messages = {
@@ -11,7 +10,7 @@ const messages = {
   "auth/operation-not-allowed": "Google sign-in needs to be enabled in Firebase Authentication."
 };
 
-export default function Login() {
+export default function Login({ checkingSession = false }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
 
@@ -28,20 +27,15 @@ export default function Login() {
   }
 
   return <main className="landing">
+    <img className="landing-wall" src="/assets/movie-wall.jpg" alt="" fetchPriority="high" />
     <header className="mast"><Brand /></header>
-    <section className="ticket">
-      <div className="ticket-art" style={{ backgroundImage: `linear-gradient(10deg, #100d11 2%, #160f1880 58%, #140c1938), url("${BACKGROUND_IMG}")` }}>
-        <div className="film-edge" aria-hidden="true" />
-        <h1>Find your<br />next <em>film.</em></h1>
-      </div>
-      <div className="ticket-stub">
-        <div className="ticket-mark" aria-hidden="true">✦</div>
-        <h2>Welcome in.</h2>
-        <p>Sign in to explore movies, TV shows, and picks for your mood.</p>
-        <button className="google" onClick={signIn} disabled={pending}><span aria-hidden="true">G</span>{pending ? "Connecting…" : "Continue with Google"}</button>
-        {error && <p role="alert">{error}</p>}
-        <div className="barcode" aria-hidden="true" />
-      </div>
+    <section className="landing-content">
+      <h1>Find your next<br />favorite film.</h1>
+      <p>Explore movies and TV shows, or find a pick for your mood.</p>
+      <button className="google" onClick={signIn} disabled={pending || checkingSession}>
+        {checkingSession ? "Checking sign-in…" : pending ? "Connecting…" : "Continue with Google"}<span aria-hidden="true">›</span>
+      </button>
+      {error && <p className="login-error" role="alert">{error}</p>}
     </section>
   </main>;
 }

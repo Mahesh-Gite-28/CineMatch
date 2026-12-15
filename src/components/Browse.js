@@ -23,7 +23,7 @@ function Collection({ path, label, onSelect }) {
   if (!titles.length) return <p className="status">No titles in this collection today.</p>;
   const feature = titles.find(item => item.backdrop_path) || titles[0];
   return <>
-    <section className="feature" style={feature.backdrop_path ? { backgroundImage: `linear-gradient(90deg, #100e12eb, #100e1230), url(https://image.tmdb.org/t/p/w1280${feature.backdrop_path})` } : undefined}>
+    <section className="feature" style={feature.backdrop_path ? { backgroundImage: `linear-gradient(0deg, #101010, transparent 38%), linear-gradient(90deg, #080808e8, #08080845 72%), url(https://image.tmdb.org/t/p/w1280${feature.backdrop_path})` } : undefined}>
       <div><small>{label} spotlight</small><h1>{feature.title || feature.name}</h1><p>{feature.overview}</p>
       <button className="feature-link" onClick={() => onSelect(feature)}>View details</button>
       <Trailer title={feature.title || feature.name} path={`${feature.title ? "movie" : "tv"}/${feature.id}`} /></div>
@@ -42,7 +42,7 @@ export default function Browse() {
     setLabel(Object.keys(collections[next])[0]);
   }
   return <><Head search={search} setSearch={setSearch} />
-    {search ? <GptSearch onSelect={setSelected} /> : <main className="catalog">
+    {search ? <GptSearch onSelect={setSelected} /> : <main className="catalog browse">
       <div className="filters"><div>{Object.keys(collections).map(name =>
         <button key={name} aria-pressed={type === name} onClick={() => changeType(name)}>{name}</button>)}</div>
         <select aria-label="Collection" value={label} onChange={event => setLabel(event.target.value)}>

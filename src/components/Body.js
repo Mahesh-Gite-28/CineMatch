@@ -22,7 +22,7 @@ export default function Body() {
     setReady(true);
   }), [dispatch]);
 
-  if (!ready) return <main className="status" role="status">Opening Netflix GPT…</main>;
+  if (!ready) return <Login checkingSession />;
   return <BrowserRouter><Routes>
     <Route path="/" element={user ? <Navigate replace to="/browse" /> : <Login />} />
     <Route path="/browse" element={user ? <Browse /> : <Navigate replace to="/" />} />
