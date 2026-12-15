@@ -114,6 +114,7 @@ h1, h2, p { margin: 0; }
 .browse .grid {
   grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: clamp(112px, 14vw, 220px);
   overflow-x: auto; overscroll-behavior-x: contain; padding: 4px 4px 14px; scroll-snap-type: x proximity;
-  scrollbar-color: #666 #191919;
+  scrollbar-width: none;
 }
+.browse .grid::-webkit-scrollbar { display: none; }
 .browse .poster-card { scroll-snap-align: start; }
