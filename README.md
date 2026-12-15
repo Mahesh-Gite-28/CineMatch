@@ -10,10 +10,10 @@ personalized picks with posters, synopses, and trailers.
 
 - **Google sign-in** — Firebase Authentication manages the session; the browse screen is gated behind it.
 - **Browse the catalog** — switch between Movies and TV, with collections like Trending, Now Playing, Popular, Top Rated, Upcoming, Airing Today, and On The Air.
-- **Mood-based search** — describe what you want in plain language; Gemini suggests titles and TMDB supplies their posters and details. Multi-language input (English / Hindi / Spanish).
+- **Mood-based search** — describe what you want in plain language; Gemini suggests titles and TMDB supplies their posters and details. UI strings available in English, Hindi, and Spanish.
 - **Graceful fallback** — if AI picks are unavailable, the search falls back to a title lookup.
 - **Details & trailers** — open any title for its synopsis and watch an available YouTube trailer in the same view.
-- **Caching & loading states** — collections are cached in Redux and rendered with skeleton placeholders.
+- **Caching & loading states** — catalog collections are cached in Redux to avoid refetching, and mood search shows skeleton placeholders while it loads.
 
 ## Tech stack
 
