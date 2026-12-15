@@ -3,12 +3,12 @@ import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
-  authDomain: "netflix-gpt-16455.firebaseapp.com",
-  projectId: "netflix-gpt-16455",
-  storageBucket: "netflix-gpt-16455.firebasestorage.app",
-  messagingSenderId: "757545879786",
-  appId: "1:757545879786:web:ef73abcf94722949a12f93",
-  measurementId: "G-5R0ZZTK9WH"
+  authDomain: "cinematch-44262.firebaseapp.com",
+  projectId: "cinematch-44262",
+  storageBucket: "cinematch-44262.firebasestorage.app",
+  messagingSenderId: "656007897822",
+  appId: "1:656007897822:web:f2d6d440e3c9bbcd57d84f",
+  measurementId: "G-P6F3BTY6Y9"
 };
 
 export const auth = getAuth(initializeApp(firebaseConfig));
